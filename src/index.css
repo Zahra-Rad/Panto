@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Use .dark class on document for dark mode (not prefers-color-scheme) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    @apply antialiased min-h-screen min-w-[320px];
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    /* Light (default) */
+    background-color: #fafafa;
+    color: #18181b;
+  }
+  .dark body {
+    background-color: #0c0f14;
+    color: #fafafa;
+  }
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+/* Select dropdown options - theme-aware; hover/selected match theme */
+select option {
+  background: #fafafa;
+  color: #18181b;
+}
+select option:hover,
+select option:focus {
+  background: #e4e4e7;
+  color: #18181b;
+}
+select option:checked {
+  background: #d4d4d8;
+  color: #18181b;
+}
+.dark select option {
+  background: #18181b;
+  color: #f4f4f5;
+}
+.dark select option:hover,
+.dark select option:focus {
+  background: #27272a;
+  color: #fafafa;
+}
+.dark select option:checked {
+  background: #3f3f46;
+  color: #fafafa;
+}
+
+/* Leaflet */
+.leaflet-container {
+  background: #e4e4e7;
+}
+.dark .leaflet-container {
+  background: #0f1319;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #fff;
+  color: #18181b;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+.dark .leaflet-popup-content-wrapper {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(24, 24, 27, 0.95);
+  color: #fafafa;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+.leaflet-popup-tip {
+  background: #fff;
+}
+.dark .leaflet-popup-tip {
+  background: rgba(24, 24, 27, 0.95);
+}
